@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Mail, Phone, MapPin, GraduationCap, BriefcaseMedical, Sparkles, Moon, Sun } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Mail, Phone, MapPin, Moon, Sun } from 'lucide-react'
 import './styles.css'
 
 const intro = `Dentist | BDS Graduate from the Faculty of Dentistry, Assiut University | Class of 2025. A dedicated dentist with a strong passion for Pediatric Dentistry, currently working as a Resident Dentist in the Department of Pediatric Dentistry at Assiut University Hospital of Oral and Dental Medicine. Committed to advancing clinical skills, providing compassionate patient-centered care, and developing expertise in pediatric dental treatment through continuous learning and hands-on clinical experience.`
@@ -19,6 +19,7 @@ function App() {
         </button>
         <nav className="top-actions" aria-label="Main navigation">
           <a href="#profile">Profile</a>
+          <a href="/cv.pdf" target="_blank" rel="noreferrer">CV PDF</a>
           <a href="#contact">Contact</a>
           <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-label="Toggle color theme">
             {darkMode ? <Sun size={16} /> : <Moon size={16} />}
@@ -48,30 +49,6 @@ function App() {
         </div>
       </section>
 
-      <section className="info-grid">
-        <article className="info-card dark-card">
-          <span className="card-number">02</span>
-          <GraduationCap size={25} strokeWidth={1.5} />
-          <h2>Education</h2>
-          <p className="card-title">BDS — Faculty of Dentistry</p>
-          <p>Assiut University<br />Class of 2025</p>
-        </article>
-        <article className="info-card light-card">
-          <span className="card-number">03</span>
-          <BriefcaseMedical size={25} strokeWidth={1.5} />
-          <h2>Current role</h2>
-          <p className="card-title">Resident Dentist</p>
-          <p>Department of Pediatric Dentistry<br />Assiut University Hospital of Oral and Dental Medicine</p>
-        </article>
-        <article className="info-card peach-card">
-          <span className="card-number">04</span>
-          <Sparkles size={25} strokeWidth={1.5} />
-          <h2>Focus</h2>
-          <p className="card-title">Pediatric Dentistry</p>
-          <p>Compassionate, patient-centered care with continuous clinical learning.</p>
-        </article>
-      </section>
-
       <footer className="contact-footer" id="contact">
         <div>
           <p className="eyebrow">05 / Connect</p>
@@ -83,7 +60,7 @@ function App() {
         </div>
         <div className="footer-controls">
           <button aria-label="Previous section"><ArrowLeft size={20} /></button>
-          <span>01 <b>/</b> 05</span>
+            <span>01 <b>/</b> 02</span>
           <button aria-label="Next section"><ArrowRight size={20} /></button>
         </div>
       </footer>
