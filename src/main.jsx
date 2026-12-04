@@ -9,12 +9,16 @@ const intro = `Dentist | BDS Graduate from the Faculty of Dentistry, Assiut Univ
 function App() {
   const [darkMode, setDarkMode] = useState(false)
   const [portraitReady, setPortraitReady] = useState(true)
+  const [avatarReady, setAvatarReady] = useState(true)
 
   return (
     <main className={`site-shell ${darkMode ? 'dark-mode' : ''}`}>
       <header className="topbar">
         <button className="brand" aria-label="Back to profile">
-          <span className="brand-mark">MW</span>
+          <span className="brand-avatar">
+            {avatarReady && <img src="/mahmoud-avatar.webp" alt="Mahmoud Waleed El Prince" onError={() => setAvatarReady(false)} />}
+            {!avatarReady && <span>MW</span>}
+          </span>
           <span>Mahmoud Waleed El Prince</span>
         </button>
         <nav className="top-actions" aria-label="Main navigation">
