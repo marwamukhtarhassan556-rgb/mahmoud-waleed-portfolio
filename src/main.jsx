@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, MapPin, Moon, Sun, ChevronRight, FileText } from 'lucide-react'
+import { ArrowLeft, ArrowRight, MapPin, Moon, Sun, ChevronRight, ChevronDown, FileText } from 'lucide-react'
 import './styles.css'
 import ToothMascot from './ToothMascot'
 
@@ -29,6 +29,7 @@ function App() {
         <nav className="top-actions" aria-label="Main navigation">
           <a href="#profile">Profile</a>
           <a className="pdf-link" href="/cv.pdf" target="_blank" rel="noreferrer"><FileText size={14} /> CV</a>
+          <a href="#cases">Cases</a>
           <details className="contact-menu">
             <summary>Contact <ChevronRight size={14} /></summary>
             <div className="contact-popover">
@@ -63,6 +64,23 @@ function App() {
             <span className="available"><i /> Open to clinical growth</span>
             <span className="location"><MapPin size={15} /> Assiut, Egypt</span>
           </div>
+        </div>
+      </section>
+
+      <section className="cases-section" id="cases">
+        <div>
+          <p className="eyebrow">02 / Cases</p>
+          <h2>Clinical cases</h2>
+        </div>
+        <details className="cases-menu">
+          <summary>Pulpotomy <ChevronDown size={16} /></summary>
+          <div className="cases-popover">
+            <button type="button" className="case-option" aria-current="true">Pulpotomy</button>
+          </div>
+        </details>
+        <div className="case-placeholder">
+          <span>Pulpotomy</span>
+          <small>Case images will be added soon.</small>
         </div>
       </section>
 
