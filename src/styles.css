@@ -6,7 +6,7 @@ body { margin: 0; min-width: 320px; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 .site-shell { min-height: 100vh; padding-top: 82px; color: var(--ink); background: var(--bg); overflow: hidden; transition: color .35s ease, background .35s ease; }
-.dark-mode { --bg: #171716; --surface: #242322; --surface-soft: #1f1e1d; --ink: #f5f1eb; --muted: #c7bbb2; --line: #3a3836; --accent: #d2a592; --accent-soft: #b88775; }
+.dark-mode { --bg: #101010; --surface: #1b1b1a; --surface-soft: #161616; --ink: #f5f1eb; --muted: #c7bbb2; --line: #30302f; --accent: #d2a592; --accent-soft: #b88775; }
 .topbar { position: fixed; inset: 0 0 auto; z-index: 20; width: 100%; height: 82px; padding: 0 6vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); }
 .brand { display: inline-flex; align-items: center; gap: 12px; border: 0; background: transparent; color: var(--ink); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 .brand-name { white-space: nowrap; }

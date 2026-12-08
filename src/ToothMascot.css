@@ -29,6 +29,10 @@
   object-fit: contain;
 }
 
+.dark-mode .tooth-image {
+  filter: brightness(1.12) contrast(1.04) saturate(.98);
+}
+
 .wink-eye {
   position: absolute;
   left: 31%;
