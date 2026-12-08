@@ -78,6 +78,11 @@ h1 em { display: block; color: var(--accent); font-family: 'Playfair Display', s
 .footer-controls b { margin: 0 5px; color: var(--accent); }
 .footer-controls button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); color: var(--ink); background: transparent; cursor: pointer; }
 .footer-controls button:hover { color: var(--bg); background: var(--ink); }
+.footer-cases-menu { position: relative; }
+.footer-cases-menu summary { display: inline-flex; align-items: center; gap: 7px; min-width: 105px; justify-content: center; color: var(--ink); cursor: pointer; list-style: none; text-transform: uppercase; letter-spacing: .08em; }
+.footer-cases-menu summary::-webkit-details-marker { display: none; }
+.footer-cases-menu summary:hover { color: var(--accent); }
+.footer-cases-popover { position: absolute; z-index: 5; bottom: calc(100% + 14px); left: 50%; min-width: 190px; transform: translateX(-50%); padding: 14px 16px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); box-shadow: 0 14px 30px rgba(0,0,0,.16); font-size: .62rem; text-align: center; text-transform: uppercase; letter-spacing: .06em; }
 @media (max-width: 800px) {
   .site-shell { padding-top: 72px; }
   .topbar { height: 72px; padding: 0 14px; }

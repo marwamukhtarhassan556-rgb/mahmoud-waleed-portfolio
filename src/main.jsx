@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, MapPin, Moon, Sun, ChevronRight, FileText } from 'lucide-react'
+import { ArrowLeft, ArrowRight, MapPin, Moon, Sun, ChevronRight, ChevronDown, FileText } from 'lucide-react'
 import './styles.css'
 import ToothMascot from './ToothMascot'
 
@@ -78,7 +78,12 @@ function App() {
         </div>
         <div className="footer-controls">
           <button aria-label="Previous section"><ArrowLeft size={20} /></button>
-            <span>01 <b>/</b> 02</span>
+          <details className="footer-cases-menu">
+            <summary>Cases <ChevronDown size={14} /></summary>
+            <div className="footer-cases-popover">
+              <span>Sections will be added here</span>
+            </div>
+          </details>
           <button aria-label="Next section"><ArrowRight size={20} /></button>
         </div>
       </footer>
