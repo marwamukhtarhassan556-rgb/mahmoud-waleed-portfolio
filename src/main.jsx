@@ -29,7 +29,6 @@ function App() {
         <nav className="top-actions" aria-label="Main navigation">
           <a href="#profile">Profile</a>
           <a className="pdf-link" href="/cv.pdf" target="_blank" rel="noreferrer"><FileText size={14} /> CV</a>
-          <a href="#cases">Cases</a>
           <details className="contact-menu">
             <summary>Contact <ChevronRight size={14} /></summary>
             <div className="contact-popover">
