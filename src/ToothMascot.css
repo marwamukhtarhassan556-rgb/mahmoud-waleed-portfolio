@@ -1,4 +1,5 @@
 .tooth-container {
+  position: relative;
   width: 142px;
   flex: 0 0 142px;
   margin: 0;
@@ -9,13 +10,26 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-  animation: tooth-float 3s ease-in-out infinite;
   filter: drop-shadow(0 12px 14px rgba(48, 47, 47, .12));
 }
 
-@keyframes tooth-float {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-8px) rotate(1deg); }
+.tooth-blink {
+  position: absolute;
+  left: 38%;
+  top: 42%;
+  width: 15px;
+  height: 4px;
+  border-top: 3px solid #5a332d;
+  border-radius: 50%;
+  opacity: 0;
+  transform: rotate(-8deg) scaleX(.4);
+  animation: tooth-blink 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tooth-blink {
+  0%, 43%, 49%, 100% { opacity: 0; transform: rotate(-8deg) scaleX(.4); }
+  45%, 47% { opacity: .95; transform: rotate(-8deg) scaleX(1); }
 }
 
 @media (max-width: 800px) {

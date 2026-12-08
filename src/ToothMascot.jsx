@@ -8,6 +8,7 @@ function ToothMascot() {
         alt="Cute tooth mascot holding a toothbrush"
         className="tooth-image"
       />
+      <span className="tooth-blink" aria-hidden="true" />
     </div>
   )
 }
