@@ -124,9 +124,9 @@ function App() {
       {activeCase === 'pulpotomy' && (
         <section className={`pulpotomy-section ${caseReady ? 'is-ready' : ''}`} ref={caseSectionRef}>
           <div className="pulpotomy-intro">
-            <span className="pulpotomy-number">02</span>
+            <span className="pulpotomy-number">01</span>
             <p className="eyebrow">A / Clinical collection</p>
-            <h2>Pulpotomy</h2>
+            <h2>Pulpotomy for a badly destructed L.E</h2>
             <svg className="pulpotomy-tooth-line" viewBox="0 0 100 130" aria-hidden="true">
               <path d="M18 34C13 13 31 4 47 16C63 4 82 13 78 34C75 51 67 57 67 76C67 102 64 123 53 123C44 123 46 88 40 85C34 88 36 123 27 123C16 123 19 102 19 76C19 57 21 50 18 34Z" />
             </svg>
