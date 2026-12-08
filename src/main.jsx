@@ -7,6 +7,7 @@ import ToothMascot from './ToothMascot'
 
 const intro = `Dentist | BDS Graduate from the Faculty of Dentistry, Assiut University | Class of 2025. A dedicated dentist with a strong passion for Pediatric Dentistry, currently working as a Resident Dentist in the Department of Pediatric Dentistry at Assiut University Hospital of Oral and Dental Medicine. Committed to advancing clinical skills, providing compassionate patient-centered care, and developing expertise in pediatric dental treatment through continuous learning and hands-on clinical experience.`
 const pulpotomyImages = ['/cases/badlydestructed.jpeg', '/cases/pulpotomy-2.jpg', '/cases/pulpotomy-3.jpg']
+const caseSections = ['Pulpotomy', 'Pulpectomy', 'MTA Pulpotomy', 'Apexification', 'Revascularisation', 'Anteriors']
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
@@ -114,7 +115,16 @@ function App() {
           <details className="footer-cases-menu">
             <summary>Cases <ChevronDown size={14} /></summary>
             <div className="footer-cases-popover">
-              <button type="button" className="footer-case-option" onClick={openPulpotomy}>Pulpotomy</button>
+              {caseSections.map((section) => (
+                <button
+                  key={section}
+                  type="button"
+                  className="footer-case-option"
+                  onClick={section === 'Pulpotomy' ? openPulpotomy : undefined}
+                >
+                  {section}
+                </button>
+              ))}
             </div>
           </details>
           <button aria-label="Next section"><ArrowRight size={20} /></button>
