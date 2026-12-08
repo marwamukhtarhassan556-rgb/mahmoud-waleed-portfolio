@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Mail, Phone, MapPin, Moon, Sun, ChevronRight, FileText } from 'lucide-react'
+import { ArrowLeft, ArrowRight, MapPin, Moon, Sun, ChevronRight, FileText } from 'lucide-react'
 import './styles.css'
 
 const intro = `Dentist | BDS Graduate from the Faculty of Dentistry, Assiut University | Class of 2025. A dedicated dentist with a strong passion for Pediatric Dentistry, currently working as a Resident Dentist in the Department of Pediatric Dentistry at Assiut University Hospital of Oral and Dental Medicine. Committed to advancing clinical skills, providing compassionate patient-centered care, and developing expertise in pediatric dental treatment through continuous learning and hands-on clinical experience.`
@@ -66,13 +66,20 @@ function App() {
       </section>
 
       <footer className="contact-footer" id="contact">
-        <div>
+        <div className="contact-showcase">
           <p className="eyebrow">05 / Connect</p>
-          <h2>Let’s build a healthier smile.</h2>
-        </div>
-        <div className="contact-links">
-          <a href="mailto:mahmoudwaledprince@gmail.com"><Mail size={17} /> mahmoudwaledprince@gmail.com</a>
-          <a href="tel:+201031999567"><Phone size={17} /> +20 103 199 9567</a>
+          <div className="showcase-line">
+            <h2>Let’s build a healthier smile.</h2>
+            <span className="contact-spark" aria-hidden="true">✦</span>
+            <svg className="tooth-mascot" viewBox="0 0 150 150" role="img" aria-label="A cute tooth brushing">
+              <path className="mascot-tooth" d="M42 42C33 17 54 7 75 23C96 7 117 17 108 42C102 59 94 66 95 87C96 116 89 137 77 136C65 135 68 100 75 95C63 100 65 135 53 136C40 137 35 113 39 87C42 67 48 59 42 42Z" />
+              <circle className="mascot-eye" cx="62" cy="56" r="4" />
+              <path className="mascot-wink" d="M84 57C91 52 97 53 101 58" />
+              <path className="mascot-smile" d="M64 72C72 79 82 79 89 71" />
+              <path className="mascot-brush" d="M100 88L126 61" />
+              <path className="mascot-bristles" d="M122 57L132 63M119 61L129 68M116 65L125 72" />
+            </svg>
+          </div>
         </div>
         <div className="footer-controls">
           <button aria-label="Previous section"><ArrowLeft size={20} /></button>
