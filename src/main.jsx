@@ -71,8 +71,8 @@ function App() {
           <h2>Let’s build a healthier smile.</h2>
         </div>
         <div className="contact-links">
-          <a href="mailto:"><Mail size={17} /> Email coming soon</a>
-          <a href="tel:"><Phone size={17} /> Phone coming soon</a>
+          <a href="mailto:mahmoudwaledprince@gmail.com"><Mail size={17} /> mahmoudwaledprince@gmail.com</a>
+          <a href="tel:+201031999567"><Phone size={17} /> +20 103 199 9567</a>
         </div>
         <div className="footer-controls">
           <button aria-label="Previous section"><ArrowLeft size={20} /></button>
