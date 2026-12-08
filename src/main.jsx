@@ -81,7 +81,7 @@ function App() {
           <details className="footer-cases-menu">
             <summary>Cases <ChevronDown size={14} /></summary>
             <div className="footer-cases-popover">
-              <span>Sections will be added here</span>
+              <button type="button" className="footer-case-option">Pulpotomy</button>
             </div>
           </details>
           <button aria-label="Next section"><ArrowRight size={20} /></button>
