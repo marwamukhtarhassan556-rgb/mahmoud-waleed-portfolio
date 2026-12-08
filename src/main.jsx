@@ -16,10 +16,10 @@ function App() {
       <header className="topbar">
         <button className="brand" aria-label="Back to profile">
           <span className="brand-avatar">
-            {avatarReady && <img src="/mahmoud-avatar.webp" alt="Mahmoud Waleed El Prince" onError={() => setAvatarReady(false)} />}
+            {avatarReady && <img src="/mahmoud-avatar.webp" alt="Mahmoud Waled El Prince" onError={() => setAvatarReady(false)} />}
             {!avatarReady && <span>MW</span>}
           </span>
-          <span>Mahmoud Waleed El Prince</span>
+          <span>Mahmoud Waled El Prince</span>
         </button>
         <nav className="top-actions" aria-label="Main navigation">
           <a href="#profile">Profile</a>
@@ -33,8 +33,8 @@ function App() {
 
       <section className="hero" id="profile">
         <div className="portrait-panel">
-          <div className={`portrait-placeholder ${portraitReady ? 'has-image' : ''}`} aria-label="Mahmoud Waleed El Prince portrait">
-            {portraitReady && <img src="/mahmoud.webp" alt="Mahmoud Waleed El Prince" onError={() => setPortraitReady(false)} />}
+          <div className={`portrait-placeholder ${portraitReady ? 'has-image' : ''}`} aria-label="Mahmoud Waled El Prince portrait">
+            {portraitReady && <img src="/mahmoud.webp" alt="Mahmoud Waled El Prince" onError={() => setPortraitReady(false)} />}
             {!portraitReady && <><span>MW</span><small>Add portrait as public/mahmoud.webp</small></>}
           </div>
           <div className="portrait-caption">Pediatric dentistry / 2025</div>
@@ -42,7 +42,7 @@ function App() {
 
         <div className="hero-copy">
           <p className="eyebrow">01 / About the clinician</p>
-          <h1>Mahmoud Waleed <em>El Prince</em></h1>
+          <h1>Mahmoud Waled <em>El Prince</em></h1>
           <div className="accent-line" />
           <p className="role">Resident Dentist · Pediatric Dentistry</p>
           <p className="intro">{intro}</p>
