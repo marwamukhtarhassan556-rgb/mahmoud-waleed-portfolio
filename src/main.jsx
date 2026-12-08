@@ -1,16 +1,32 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, MapPin, Moon, Sun, ChevronRight, ChevronDown, FileText } from 'lucide-react'
+import { ArrowLeft, ArrowRight, MapPin, Moon, Sun, ChevronRight, FileText } from 'lucide-react'
 import './styles.css'
 import ToothMascot from './ToothMascot'
 
 const intro = `Dentist | BDS Graduate from the Faculty of Dentistry, Assiut University | Class of 2025. A dedicated dentist with a strong passion for Pediatric Dentistry, currently working as a Resident Dentist in the Department of Pediatric Dentistry at Assiut University Hospital of Oral and Dental Medicine. Committed to advancing clinical skills, providing compassionate patient-centered care, and developing expertise in pediatric dental treatment through continuous learning and hands-on clinical experience.`
+const caseSlides = [{ title: 'Pulpotomy', image: '/cases/pulpotomy-1.jpg' }]
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
   const [portraitReady, setPortraitReady] = useState(true)
   const [avatarReady, setAvatarReady] = useState(true)
+  const [caseSlide, setCaseSlide] = useState(0)
+  const [caseImageReady, setCaseImageReady] = useState(true)
+  const [touchStart, setTouchStart] = useState(null)
+
+  const moveCase = (direction) => {
+    setCaseSlide((current) => (current + direction + caseSlides.length) % caseSlides.length)
+    setCaseImageReady(true)
+  }
+
+  const finishSwipe = (event) => {
+    if (touchStart === null) return
+    const distance = event.changedTouches[0].clientX - touchStart
+    if (Math.abs(distance) > 45) moveCase(distance < 0 ? 1 : -1)
+    setTouchStart(null)
+  }
 
   return (
     <main className={`site-shell ${darkMode ? 'dark-mode' : ''}`}>
@@ -68,19 +84,20 @@ function App() {
       </section>
 
       <section className="cases-section" id="cases">
-        <div>
-          <p className="eyebrow">02 / Cases</p>
-          <h2>Clinical cases</h2>
+        <div className="case-heading">
+          <span className="case-index">02</span>
+          <p className="eyebrow">A / Clinical collection</p>
+          <h2>{caseSlides[caseSlide].title}</h2>
         </div>
-        <details className="cases-menu">
-          <summary>Pulpotomy <ChevronDown size={16} /></summary>
-          <div className="cases-popover">
-            <button type="button" className="case-option" aria-current="true">Pulpotomy</button>
-          </div>
-        </details>
-        <div className="case-placeholder">
-          <span>Pulpotomy</span>
-          <small>Case images will be added soon.</small>
+        <div className="case-image-stage" onTouchStart={(event) => setTouchStart(event.touches[0].clientX)} onTouchEnd={finishSwipe}>
+          {caseImageReady && <img src={caseSlides[caseSlide].image} alt={`${caseSlides[caseSlide].title} clinical case`} onError={() => setCaseImageReady(false)} />}
+          {!caseImageReady && <span>Add the first Pulpotomy case image to public/cases/pulpotomy-1.jpg</span>}
+        </div>
+        <div className="case-controls">
+          <button type="button" aria-label="Previous case" onClick={() => moveCase(-1)}><ArrowLeft size={20} /></button>
+          <button type="button" className="case-select" aria-label="Selected case">{caseSlides[caseSlide].title}</button>
+          <span className="case-counter">{String(caseSlide + 1).padStart(2, '0')} <b>/</b> {String(caseSlides.length).padStart(2, '0')}</span>
+          <button type="button" aria-label="Next case" onClick={() => moveCase(1)}><ArrowRight size={20} /></button>
         </div>
       </section>
 
