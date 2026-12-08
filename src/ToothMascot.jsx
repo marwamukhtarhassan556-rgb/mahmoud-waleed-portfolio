@@ -2,13 +2,15 @@ import './ToothMascot.css'
 
 function ToothMascot() {
   return (
-    <div className="tooth-container">
+    <div className="tooth-wrapper">
       <img
         src="/tooth.png"
-        alt="Cute tooth mascot holding a toothbrush"
+        alt="Cute Tooth"
         className="tooth-image"
       />
-      <span className="tooth-blink" aria-hidden="true" />
+      <div className="wink-eye" aria-hidden="true">
+        <span />
+      </div>
     </div>
   )
 }

@@ -1,8 +1,8 @@
-.tooth-container {
+.tooth-wrapper {
   position: relative;
   width: 142px;
   flex: 0 0 142px;
-  margin: 0;
+  margin: auto;
 }
 
 .tooth-image {
@@ -13,25 +13,42 @@
   filter: drop-shadow(0 12px 14px rgba(48, 47, 47, .12));
 }
 
-.tooth-blink {
+.wink-eye {
   position: absolute;
-  left: 38%;
-  top: 42%;
-  width: 15px;
-  height: 4px;
-  border-top: 3px solid #5a332d;
+  left: 32%;
+  top: 40%;
+  width: 14%;
+  height: 11%;
   border-radius: 50%;
+  background: #fffaf5;
   opacity: 0;
-  transform: rotate(-8deg) scaleX(.4);
-  animation: tooth-blink 4.2s ease-in-out infinite;
+  animation: wink 4s infinite;
   pointer-events: none;
 }
 
-@keyframes tooth-blink {
-  0%, 43%, 49%, 100% { opacity: 0; transform: rotate(-8deg) scaleX(.4); }
-  45%, 47% { opacity: .95; transform: rotate(-8deg) scaleX(1); }
+.wink-eye span {
+  position: absolute;
+  width: 65%;
+  height: 35%;
+  left: 18%;
+  top: 42%;
+  border-bottom: 3px solid #493027;
+  border-radius: 50%;
+  transform: scaleY(0);
+  transform-origin: center;
+  animation: eye-close 4s infinite;
+}
+
+@keyframes wink {
+  0%, 88%, 100% { opacity: 0; }
+  90%, 95% { opacity: 1; }
+}
+
+@keyframes eye-close {
+  0%, 88%, 100% { transform: scaleY(0); }
+  90%, 95% { transform: scaleY(1); }
 }
 
 @media (max-width: 800px) {
-  .tooth-container { width: 92px; flex-basis: 92px; }
+  .tooth-wrapper { width: 92px; flex-basis: 92px; }
 }
