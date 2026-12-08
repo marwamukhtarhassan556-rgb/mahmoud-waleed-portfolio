@@ -10,19 +10,18 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 12px 14px rgba(48, 47, 47, .12));
 }
 
 .wink-eye {
   position: absolute;
-  left: 32%;
-  top: 40%;
-  width: 14%;
-  height: 11%;
+  left: 31%;
+  top: 38%;
+  width: 15%;
+  height: 14%;
   border-radius: 50%;
   background: #fffaf5;
   opacity: 0;
-  animation: wink 4s infinite;
+  animation: wink 3.6s infinite;
   pointer-events: none;
 }
 
@@ -32,11 +31,11 @@
   height: 35%;
   left: 18%;
   top: 42%;
-  border-bottom: 3px solid #493027;
+  border-bottom: 4px solid #493027;
   border-radius: 50%;
   transform: scaleY(0);
   transform-origin: center;
-  animation: eye-close 4s infinite;
+  animation: eye-close 3.6s infinite;
 }
 
 @keyframes wink {
