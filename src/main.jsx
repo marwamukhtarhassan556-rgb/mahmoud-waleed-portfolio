@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Mail, Phone, MapPin, Moon, Sun } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Mail, Phone, MapPin, Moon, Sun, ChevronRight, FileText } from 'lucide-react'
 import './styles.css'
 
 const intro = `Dentist | BDS Graduate from the Faculty of Dentistry, Assiut University | Class of 2025. A dedicated dentist with a strong passion for Pediatric Dentistry, currently working as a Resident Dentist in the Department of Pediatric Dentistry at Assiut University Hospital of Oral and Dental Medicine. Committed to advancing clinical skills, providing compassionate patient-centered care, and developing expertise in pediatric dental treatment through continuous learning and hands-on clinical experience.`
@@ -19,12 +19,24 @@ function App() {
             {avatarReady && <img src="/mahmoud-avatar.webp" alt="Mahmoud Waled El Prince" onError={() => setAvatarReady(false)} />}
             {!avatarReady && <span>MW</span>}
           </span>
-          <span>Mahmoud Waled El Prince</span>
+          <span className="brand-name">Mahmoud Waled El Prince</span>
+          <svg className="tooth-mark" viewBox="0 0 100 130" aria-hidden="true">
+            <path d="M18 34C13 13 31 4 47 16C63 4 82 13 78 34C75 51 67 57 67 76C67 102 64 123 53 123C44 123 46 88 40 85C34 88 36 123 27 123C16 123 19 102 19 76C19 57 21 50 18 34Z" />
+            <path d="M30 38C35 31 41 31 47 38C53 31 60 31 69 38" />
+          </svg>
         </button>
         <nav className="top-actions" aria-label="Main navigation">
           <a href="#profile">Profile</a>
-          <a href="/cv.pdf" target="_blank" rel="noreferrer">CV PDF</a>
-          <a href="#contact">Contact</a>
+          <a className="pdf-link" href="/cv.pdf" target="_blank" rel="noreferrer"><FileText size={14} /> CV</a>
+          <details className="contact-menu">
+            <summary>Contact <ChevronRight size={14} /></summary>
+            <div className="contact-popover">
+              <span className="contact-label">Phone</span>
+              <span className="contact-value">Coming soon</span>
+              <span className="contact-label">Email</span>
+              <span className="contact-value">Coming soon</span>
+            </div>
+          </details>
           <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-label="Toggle color theme">
             {darkMode ? <Sun size={16} /> : <Moon size={16} />}
           </button>

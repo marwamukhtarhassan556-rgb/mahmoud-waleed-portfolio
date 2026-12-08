@@ -7,12 +7,23 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 .site-shell { min-height: 100vh; color: var(--ink); background: var(--bg); overflow: hidden; transition: color .35s ease, background .35s ease; }
 .dark-mode { --bg: #3a3836; --surface: #45413e; --surface-soft: #403c39; --ink: #f5f1eb; --muted: #c7bbb2; --line: #5b5550; --accent: #d2a592; --accent-soft: #b88775; }
-.topbar { height: 82px; padding: 0 6vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-.brand { display: inline-flex; align-items: center; gap: 14px; border: 0; background: transparent; color: var(--ink); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.topbar { position: sticky; top: 0; z-index: 20; height: 82px; padding: 0 6vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); }
+.brand { display: inline-flex; align-items: center; gap: 12px; border: 0; background: transparent; color: var(--ink); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.brand-name { white-space: nowrap; }
+.tooth-mark { width: 20px; height: 26px; flex: 0 0 20px; color: var(--accent); }
+.tooth-mark path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .brand-avatar { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--ink); color: var(--bg); font-family: 'DM Mono', monospace; font-size: .7rem; }
 .brand-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 .top-actions { display: flex; align-items: center; gap: 30px; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
 .top-actions a:hover { color: var(--accent); }
+.pdf-link { display: inline-flex; align-items: center; gap: 6px; }
+.contact-menu { position: relative; }
+.contact-menu summary { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; list-style: none; }
+.contact-menu summary::-webkit-details-marker { display: none; }
+.contact-menu summary:hover { color: var(--accent); }
+.contact-popover { position: absolute; top: calc(100% + 22px); right: -16px; display: grid; grid-template-columns: auto auto; gap: 10px 20px; min-width: 250px; padding: 22px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--bg); box-shadow: 0 18px 40px rgba(48,47,47,.12); text-transform: none; letter-spacing: 0; }
+.contact-label { color: var(--accent); font: .6rem 'DM Mono', monospace; text-transform: uppercase; }
+.contact-value { color: var(--muted); font-size: .78rem; }
 .theme-toggle { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer; transition: .25s ease; }
 .theme-toggle:hover { color: var(--bg); background: var(--ink); }
 .hero { display: grid; grid-template-columns: minmax(300px, .86fr) minmax(420px, 1.14fr); gap: clamp(44px, 8vw, 128px); align-items: center; max-width: 1400px; margin: 0 auto; padding: clamp(50px, 9vw, 125px) 6vw 90px; }
@@ -54,8 +65,11 @@ h1 em { display: block; color: var(--accent); font-family: 'Playfair Display', s
 .footer-controls button:hover { color: var(--bg); background: var(--ink); }
 @media (max-width: 800px) {
   .topbar { height: 72px; padding: 0 22px; }
-  .brand { max-width: 240px; font-size: .65rem; line-height: 1.3; }
+  .brand { max-width: 250px; font-size: .65rem; line-height: 1.3; }
+  .brand-name { white-space: normal; }
+  .tooth-mark { width: 17px; height: 23px; flex-basis: 17px; }
   .top-actions { gap: 14px; font-size: .6rem; }
+  .contact-popover { position: fixed; top: 72px; right: 14px; min-width: 230px; }
   .hero { grid-template-columns: 1fr; padding: 48px 22px 75px; gap: 65px; }
   .portrait-panel { width: calc(100% - 18px); max-width: none; }
   .portrait-panel::before { inset: 12px -10px -10px 10px; border-radius: 23px; }
