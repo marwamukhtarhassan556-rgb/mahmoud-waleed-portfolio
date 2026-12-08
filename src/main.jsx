@@ -32,9 +32,9 @@ function App() {
             <summary>Contact <ChevronRight size={14} /></summary>
             <div className="contact-popover">
               <span className="contact-label">Phone</span>
-              <span className="contact-value">Coming soon</span>
+              <a className="contact-value contact-action" href="tel:+201031999567">+20 103 199 9567</a>
               <span className="contact-label">Email</span>
-              <span className="contact-value">Coming soon</span>
+              <a className="contact-value contact-action" href="mailto:mahmoudwaledprince@gmail.com">mahmoudwaledprince@gmail.com</a>
             </div>
           </details>
           <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-label="Toggle color theme">
