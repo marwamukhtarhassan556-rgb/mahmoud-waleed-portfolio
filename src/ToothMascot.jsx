@@ -4,7 +4,7 @@ function ToothMascot() {
   return (
     <div className="tooth-wrapper">
       <img
-        src="/tooth-clean-v2.png"
+        src="/tooth-clean.png"
         alt="Cute Tooth"
         className="tooth-image"
         loading="eager"

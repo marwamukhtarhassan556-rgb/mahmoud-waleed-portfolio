@@ -5,7 +5,24 @@
   margin: auto;
 }
 
+.tooth-wrapper::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 12%;
+  right: 4%;
+  bottom: 2%;
+  height: 11%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--accent-soft) 0%, transparent 72%);
+  opacity: .42;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
 .tooth-image {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
