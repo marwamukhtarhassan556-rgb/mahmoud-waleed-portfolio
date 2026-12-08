@@ -6,7 +6,7 @@ import './styles.css'
 import ToothMascot from './ToothMascot'
 
 const intro = `Dentist | BDS Graduate from the Faculty of Dentistry, Assiut University | Class of 2025. A dedicated dentist with a strong passion for Pediatric Dentistry, currently working as a Resident Dentist in the Department of Pediatric Dentistry at Assiut University Hospital of Oral and Dental Medicine. Committed to advancing clinical skills, providing compassionate patient-centered care, and developing expertise in pediatric dental treatment through continuous learning and hands-on clinical experience.`
-const pulpotomyImages = ['/cases/pulpotomy-1.jpg', '/cases/pulpotomy-2.jpg', '/cases/pulpotomy-3.jpg']
+const pulpotomyImages = ['/cases/badlydestructed.jpeg', '/cases/pulpotomy-2.jpg', '/cases/pulpotomy-3.jpg']
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
